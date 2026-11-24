@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnóstico de Infraestructura | TPI-PA2</title>
+    <link rel="stylesheet" th:href="@{/css/diagnostico.css}" href="/css/diagnostico.css">
+</head>
+<body>
+    <header class="site-header">
+        <p class="site-header__brand">Sistema de Gestión de Torneos Amateur — TPI-PA2</p>
+    </header>
+
+    <main class="site-main">
+        <section class="card" aria-labelledby="diagnostico-titulo">
+            <h1 id="diagnostico-titulo" th:text="${titulo}">Diagnóstico de Infraestructura Web</h1>
+            <p class="status-badge" th:text="'Estado: ' + ${estado}">Estado: Disponible</p>
+            <p th:text="${mensaje}">La infraestructura Web base se encuentra operativa.</p>
+
+            <h2>Información del componente</h2>
+            <dl class="meta-list">
+                <dt>Componente</dt>
+                <dd th:text="${componente}">Infraestructura Web SSR</dd>
+                <dt>Motor de plantillas</dt>
+                <dd th:text="${motorPlantillas}">Thymeleaf 3.1.5 (UTF-8)</dd>
+                <dt>Alcance actual</dt>
+                <dd th:text="${incremento}">INC-2A — Base Web</dd>
+            </dl>
+
+            <a class="action-link" th:href="@{/health}" href="/health">Consultar endpoint /health (JSON)</a>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>TPI Programación Avanzada II — Módulo Web Base</p>
+    </footer>
+</body>
+</html>

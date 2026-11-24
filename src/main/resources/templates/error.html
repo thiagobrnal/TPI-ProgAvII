@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="'Error ' + ${codigo} + ' | TPI-PA2'">Error | TPI-PA2</title>
+    <link rel="stylesheet" th:href="@{/css/diagnostico.css}" href="/css/diagnostico.css">
+</head>
+<body>
+    <header class="site-header">
+        <p class="site-header__brand">Sistema de Gestión de Torneos Amateur — TPI-PA2</p>
+    </header>
+
+    <main class="site-main">
+        <section class="card" aria-labelledby="error-titulo">
+            <p class="status-badge status-badge--error" th:text="'HTTP ' + ${codigo}">HTTP 500</p>
+            <h1 id="error-titulo" th:text="${titulo}">Error en la solicitud</h1>
+            <p th:text="${mensaje}">No fue posible completar la operación solicitada.</p>
+            <a class="action-link" th:href="@{/}" href="/">Volver al inicio</a>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>TPI Programación Avanzada II — Módulo Web Base</p>
+    </footer>
+</body>
+</html>
